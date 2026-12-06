@@ -4864,6 +4864,7 @@
 }
 .code-tab {
   background-color: var(--code-bg);
+  padding: 1rem 0;
 }
 .code-block {
   border: 1px solid var(--code-border);
@@ -4892,6 +4893,10 @@
 }
 .chroma .lntd:first-child {
   border-right: 1px solid var(--code-border);
+  padding-left: 0.75rem;
+}
+.chroma .lntd:last-child {
+  padding-right: 1rem;
 }
 .bg {
   background-color: var(--code-bg);
@@ -4926,21 +4931,22 @@
   white-space: pre;
   -webkit-user-select: none;
   user-select: none;
-  margin-right: 0.4em;
-  padding: 0 0.4em 0 0.4em;
+  margin-right: 0.75em;
+  padding: 0 0.75em 0 0.25em;
   color: var(--line-number-table);
 }
 .chroma .ln {
   white-space: pre;
   -webkit-user-select: none;
   user-select: none;
-  margin-right: 0.4em;
-  padding: 0 0.4em 0 0.4em;
+  margin-right: 0.75em;
+  padding: 0 0.75em 0 0.25em;
   color: var(--line-number);
 }
 .chroma .line {
   display: flex;
-  padding-left: 0.5rem;
+  padding-left: 0.75rem;
+  padding-right: 0.25rem;
 }
 .chroma .k {
   color: var(--keywords);
@@ -5123,7 +5129,10 @@
   color: var(--comment-preproc-file);
 }
 pre, .chroma, .chroma .line {
-  line-height: 1.3;
+  line-height: 1.55;
+}
+.code-tab > .highlight > .chroma > pre, .code-tab > .highlight > pre, .code-block .highlight > .chroma > pre:not(:has(.lntable)), .code-block .highlight > pre:not(:has(.lntable)) {
+  padding-inline: 1rem;
 }
 .heading-anchor {
   color: color-mix(in oklab, var(--color-primary) 70%, transparent);

@@ -168,6 +168,8 @@
 
 .code-tab {
   background-color: var(--code-bg);
+  /* GitHub / docs-site style: ~16px inset so text isn't flush to the frame */
+  padding: 1rem 0;
 }
 
 /* Stronger, theme-aware frame for fenced / included code blocks */
@@ -203,9 +205,14 @@
   border-radius: 0;
 }
 
-/* Line-number gutter divider */
+/* Line-number gutter divider + breathing room */
 .chroma .lntd:first-child {
   border-right: 1px solid var(--code-border);
+  padding-left: 0.75rem;
+}
+
+.chroma .lntd:last-child {
+  padding-right: 1rem;
 }
 
 /* Background */
@@ -255,8 +262,8 @@
   white-space: pre;
   -webkit-user-select: none;
   user-select: none;
-  margin-right: 0.4em;
-  padding: 0 0.4em 0 0.4em;
+  margin-right: 0.75em;
+  padding: 0 0.75em 0 0.25em;
   color: var(--line-number-table);
 }
 /* LineNumbers */
@@ -264,14 +271,15 @@
   white-space: pre;
   -webkit-user-select: none;
   user-select: none;
-  margin-right: 0.4em;
-  padding: 0 0.4em 0 0.4em;
+  margin-right: 0.75em;
+  padding: 0 0.75em 0 0.25em;
   color: var(--line-number);
 }
 /* Line */
 .chroma .line {
   display: flex;
-  padding-left: 0.5rem;
+  padding-left: 0.75rem;
+  padding-right: 0.25rem;
 }
 /* Keyword */
 .chroma .k {
@@ -557,7 +565,15 @@
 }
 
 pre, .chroma, .chroma .line {
-  line-height: 1.3;
+  line-height: 1.55;
+}
+
+/* Non-table / plain highlighted pre: keep the same inset */
+.code-tab > .highlight > .chroma > pre,
+.code-tab > .highlight > pre,
+.code-block .highlight > .chroma > pre:not(:has(.lntable)),
+.code-block .highlight > pre:not(:has(.lntable)) {
+  padding-inline: 1rem;
 }
 
 /* Heading anchor copy button */
