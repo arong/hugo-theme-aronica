@@ -4713,6 +4713,7 @@
 :root {
   --color-scheme: "light";
   --code-bg: #fff;
+  --code-border: color-mix(in oklab, var(--color-base-content) 16%, transparent);
   --color-pre-wrapper: #fff;
   --color-error: #000;
   --highlight-bg: #f0ed24;
@@ -4782,6 +4783,7 @@
 [data-theme="dark"] {
   --color-scheme: "night";
   --code-bg: #272822;
+  --code-border: color-mix(in oklab, var(--color-base-content) 28%, transparent);
   --color-pre-wrapper: #272822;
   --color-error: #960050;
   --color-error-bg: #1e0010;
@@ -4851,6 +4853,24 @@
 }
 .code-tab {
   background-color: var(--code-bg);
+}
+.code-block {
+  border: 1px solid var(--code-border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background-color: var(--code-bg);
+}
+.tabs.tabs-lift {
+  --tab-border-color: var(--code-border);
+}
+.tabs.tabs-lift > .tab-content {
+  border-color: var(--code-border);
+  border-radius: 0 0.5rem 0.5rem 0.5rem;
+  overflow: hidden;
+  background-color: var(--code-bg);
+}
+.chroma .lntd:first-child {
+  border-right: 1px solid var(--code-border);
 }
 .bg {
   background-color: var(--code-bg);

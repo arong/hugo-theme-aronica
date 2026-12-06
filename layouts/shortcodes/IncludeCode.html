@@ -43,13 +43,13 @@ Params:
 {{- $highlighted := highlight $code $lang $opts -}}
 
 {{- if $collapse -}}
-<div tabindex="0" class="not-prose collapse collapse-arrow border-base-300 border">
+<div tabindex="0" class="not-prose collapse collapse-arrow code-block">
   <input type="checkbox">
   <div class="collapse-title text-xl">{{- or $title $path -}}</div>
   <div class="collapse-content p-0">
 {{- end -}}
 
-<div class="{{- if $collapse }}not-prose relative group{{ else }}not-prose relative group border border-base-300{{- end -}}">
+<div class="{{- if $collapse }}not-prose relative group{{ else }}not-prose relative group code-block{{- end -}}">
   {{- if ne $lang "txt" -}}
   <div class="absolute top-1 right-1 flex flex-row justify-end items-center gap-2">
     <button type="button" title="复制到剪贴板" aria-label="复制代码"
