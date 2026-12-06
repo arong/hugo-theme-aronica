@@ -51,14 +51,11 @@
 
     <script>
       document.addEventListener("DOMContentLoaded", function () {
-        // 获取所有章节标题（假设是 h2 标签）
-        const headings = document.querySelectorAll("h2, h3");
+        const headings = document.querySelectorAll("article h2[id], article h3[id]");
 
-        // 监听滚动事件
         window.addEventListener("scroll", () => {
           let currentSection = null;
 
-          // 遍历所有标题，找到当前滚动到的章节
           headings.forEach((heading) => {
             const rect = heading.getBoundingClientRect();
             if (rect.top >= 0 && rect.top < window.innerHeight / 2) {
@@ -66,17 +63,11 @@
             }
           });
 
-          // 更新显示当前章节
           if (currentSection) {
-            // 从toc中寻找匹配章节
             const tocLinks = document.querySelectorAll("#TableOfContents a");
             tocLinks.forEach((link) => {
-              // Get the href attribute of the link (e.g., "#section1")
               const linkHref = link.getAttribute("href");
-              // Get the id of the current section (e.g., "section1")
               const sectionId = currentSection.id;
-
-              // Compare the href attribute with the section id
               if (linkHref === `#${sectionId}`) {
                 link.classList.add("menu-active");
               } else {
@@ -84,14 +75,14 @@
               }
             });
 
-            // console.log("当前章节:", currentSection.textContent);
-            // 你也可以更新页面上的某个元素来显示当前章节
             const currentH2Element = document.getElementById("current-h2");
             if (currentH2Element) {
-              currentH2Element.textContent = "当前位置: " + currentSection.textContent;
+              const label = currentSection.cloneNode(true);
+              label.querySelectorAll(".heading-anchor").forEach((el) => el.remove());
+              currentH2Element.textContent = "当前位置: " + label.textContent.trim();
             }
           }
-        });
+        }, { passive: true });
       });
 
       document.addEventListener("DOMContentLoaded", function () {
@@ -126,6 +117,7 @@
   {{- else -}}
   {{- /* responsive drawer, at left side */ -}}
   <body class="min-h-screen drawer lg:drawer-open">
+    {{- partial "body/reading-progress.html" . -}}
     {{- /* google cmp tag body */ -}}
     {{- if and (hugo.IsProduction) (site.Params.GoogleTagManager.CookiebotTag) -}}
       {{- partialCached "google/gt-cmp-body.html" . -}}
@@ -163,6 +155,7 @@
         </nav>
       </div>
     </aside>
+    {{- partial "body/image-lightbox.html" . -}}
   </body>
   {{- end -}}
 

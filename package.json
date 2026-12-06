@@ -4,14 +4,15 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "npx @tailwindcss/cli -i assets/css/tailwind.css -o assets/css/main.css",
-    "watch": "npx @tailwindcss/cli -i assets/css/tailwind.css -o assets/css/main.css --watch",
+    "build": "tailwindcss -i assets/css/tailwind.css -o assets/css/main.css",
+    "watch": "tailwindcss -i assets/css/tailwind.css -o assets/css/main.css --watch",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@tailwindcss/cli": "4.0.15",
     "@tailwindcss/typography": "^0.5.16",
     "autoprefixer": "^10.4.21",
     "daisyui": "^5.0.9",
@@ -20,5 +21,10 @@
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.0.15"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@parcel/watcher"
+    ]
   }
 }

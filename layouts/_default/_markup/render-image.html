@@ -13,10 +13,16 @@
   {{- end -}}
 {{- end -}}
 <figure class="flex flex-col items-center justify-center">
-    <img src="{{ $src }}" alt="{{ .PlainText }}"
-    {{- with .Title }} title="{{ . }}" {{- end -}}
-    {{- with index .Attributes "width" -}} width="{{ . }}" {{- end -}}
-    {{- with index .Attributes "height" -}} height="{{ . }}" {{- end -}}
+    <img
+      src="{{ $src }}"
+      alt="{{ .PlainText }}"
+      class="cursor-zoom-in"
+      data-lightbox
+      loading="lazy"
+      decoding="async"
+      {{- with .Title }} title="{{ . }}" {{- end -}}
+      {{- with index .Attributes "width" -}} width="{{ . }}" {{- end -}}
+      {{- with index .Attributes "height" -}} height="{{ . }}" {{- end -}}
     >
     {{- with index .Attributes "caption" -}}
         <figcaption>{{ . }}</figcaption>
