@@ -3286,6 +3286,14 @@
     width: var(--size);
     height: var(--size);
   }
+  .tabs-sm {
+    :where(.tab) {
+      height: calc(var(--size-field, 0.25rem) * 8);
+      font-size: 0.875rem;
+      --tab-p: 0.5rem;
+      --tab-radius-min: calc(0.5rem - var(--border));
+    }
+  }
   .h-0\.5 {
     height: calc(var(--spacing) * 0.5);
   }
@@ -3381,6 +3389,9 @@
   }
   .max-w-prose {
     max-width: 65ch;
+  }
+  .min-w-max {
+    min-width: max-content;
   }
   .shrink-0 {
     flex-shrink: 0;
@@ -4860,14 +4871,24 @@
   overflow: hidden;
   background-color: var(--code-bg);
 }
-.tabs.tabs-lift {
+.code-tabs .tabs {
+  --tab-bg: var(--code-bg);
   --tab-border-color: var(--code-border);
 }
-.tabs.tabs-lift > .tab-content {
+.code-tabs .tab {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.8125rem;
+}
+.code-tabs .tab-content {
   border-color: var(--code-border);
+  background-color: var(--code-bg);
   border-radius: 0 0.5rem 0.5rem 0.5rem;
   overflow: hidden;
-  background-color: var(--code-bg);
+  width: 100%;
+}
+.code-tabs .tab-content > .not-prose, .code-tabs .tab-content > .group {
+  border: 0;
+  border-radius: 0;
 }
 .chroma .lntd:first-child {
   border-right: 1px solid var(--code-border);

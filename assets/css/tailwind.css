@@ -178,16 +178,29 @@
   background-color: var(--code-bg);
 }
 
-/* CodeTabs: lift tabs + panels share the same clearer border tone */
-.tabs.tabs-lift {
+/* CodeTabs — daisyUI 5 tabs-lift, tuned for filename chips + code panels */
+.code-tabs .tabs {
+  --tab-bg: var(--code-bg);
   --tab-border-color: var(--code-border);
 }
 
-.tabs.tabs-lift > .tab-content {
+.code-tabs .tab {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.8125rem;
+}
+
+.code-tabs .tab-content {
   border-color: var(--code-border);
+  background-color: var(--code-bg);
   border-radius: 0 0.5rem 0.5rem 0.5rem;
   overflow: hidden;
-  background-color: var(--code-bg);
+  width: 100%;
+}
+
+.code-tabs .tab-content > .not-prose,
+.code-tabs .tab-content > .group {
+  border: 0;
+  border-radius: 0;
 }
 
 /* Line-number gutter divider */
