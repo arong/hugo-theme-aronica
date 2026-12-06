@@ -1,9 +1,15 @@
-<div class="overflow-x-auto">
-  <div role="tablist" class="tabs tabs-lift">
-    {{- .Page.Store.Add "CodeTabsSeq" 1 -}}
+{{- /*
+CodeTabs — daisyUI 5 radio tabs (tabs-lift) wrapping Code panels.
 
-    {{/* reset the index on every new CodeTabs */}}
-    {{- .Page.Store.Set "CodeTabsIndex" 0 -}}
-    {{ .Inner }}
+Usage:
+  {{< CodeTabs >}}
+    {{< Code title="main.cpp" >}} ... {{< /Code >}}
+  {{< /CodeTabs >}}
+*/ -}}
+{{- .Page.Store.Add "CodeTabsSeq" 1 -}}
+{{- .Page.Store.Set "CodeTabsIndex" 0 -}}
+<div class="code-tabs not-prose my-4 w-full overflow-x-auto">
+  <div class="tabs tabs-lift tabs-sm min-w-max">
+    {{- .Inner -}}
   </div>
 </div>

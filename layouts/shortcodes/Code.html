@@ -1,10 +1,26 @@
-{{- $title := .Get "title" | default "" -}}
+{{- /*
+Code — one radio tab + panel inside CodeTabs (daisyUI 5).
+
+Params:
+  title — tab label (usually a filename)
+*/ -}}
+{{- $title := .Get "title" | default "Code" -}}
 {{- $codeTabsSeq := .Page.Store.Get "CodeTabsSeq" | default 0 -}}
 {{- $codeBlockID := .Page.Store.Get "CodeTabsIndex" | default 0 -}}
 {{- .Page.Store.Add "CodeTabsIndex" 1 -}}
 {{- $isFirst := eq $codeBlockID 0 -}}
-<input type="radio" name="code_tabs_{{ $codeTabsSeq }}" class="tab" aria-label="{{ $title }}" {{ if $isFirst }} checked {{ end }}>
 
+<input
+  type="radio"
+  name="code_tabs_{{ $codeTabsSeq }}"
+  class="tab"
+  aria-label="{{ $title }}"
+  {{- if $isFirst }} checked="checked"{{- end -}}
+>
+
+{{- /* Nested fences should not draw a second outer frame */ -}}
 {{- .Page.Store.Set "HasBorder" false -}}
-<div role="tabpanel" class="tab-content border-base-300">{{- .Inner | .Page.RenderString -}}</div>
+<div class="tab-content border-base-300 bg-base-100 p-0">
+  {{- .Inner | .Page.RenderString -}}
+</div>
 {{- .Page.Store.Set "HasBorder" true -}}
