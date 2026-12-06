@@ -15,6 +15,20 @@
   </div>
 
   <div class="navbar-end">
+    {{- /* zen / focus reading mode (article pages) */ -}}
+    {{- if and .IsPage (not .IsHome) -}}
+    <button
+      type="button"
+      id="zen-mode-toggle"
+      class="btn btn-ghost"
+      aria-pressed="false"
+      aria-label="{{ T "zenMode" | default "Focus mode" }}"
+      title="{{ T "zenMode" | default "Focus mode" }} (R)"
+    >
+      {{- partialCached "icons/zen.html" "zen" -}}
+    </button>
+    {{- end -}}
+
     {{- /* theme controller */ -}}
     <button type="button" class="btn btn-ghost" onclick="changeTheme()" aria-label="Toggle theme">
         <!-- sun icon -->

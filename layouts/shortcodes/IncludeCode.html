@@ -1,0 +1,70 @@
+{{- /*
+IncludeCode — embed a source file as a highlighted code block.
+
+Usage:
+  {{< IncludeCode path="snippet.cpp" >}}
+  {{< IncludeCode path="/shared/demo.go" lang="go" title="demo.go" collapse="true" >}}
+
+Params:
+  path / 0  — file path (absolute from content/, or relative to current page)
+  lang      — language for highlighter (default: file extension)
+  title     — optional collapse title
+  collapse  — wrap in collapse when true
+*/ -}}
+{{- $path := cond (.IsNamedParams) (.Get "path") (.Get 0) -}}
+{{- $langParam := .Get "lang" -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $collapse := eq (.Get "collapse" | default "false") "true" -}}
+
+{{- if not $path -}}
+  {{- errorf "IncludeCode: missing path in %q" .Page.File.Filename -}}
+{{- end -}}
+
+{{- $fullPath := "" -}}
+{{- if hasPrefix $path "/" -}}
+  {{- $fullPath = printf "content%s" $path -}}
+{{- else -}}
+  {{- $fullPath = printf "content/%s%s" .Page.File.Dir $path -}}
+{{- end -}}
+
+{{- if not (fileExists $fullPath) -}}
+  {{- errorf "IncludeCode: file %q not found (resolved as %q), used in %q" $path $fullPath .Page.File.Filename -}}
+{{- end -}}
+
+{{- $code := readFile $fullPath -}}
+{{- $ext := path.Ext $path | strings.TrimPrefix "." -}}
+{{- $lang := or $langParam $ext "txt" -}}
+
+{{- .Page.Store.Set "PageHasCode" true -}}
+{{- $codeBlockID := .Page.Store.Get "NextCodeBlockID" | default 1 -}}
+{{- .Page.Store.Set "NextCodeBlockID" (add $codeBlockID 1) -}}
+{{- $codeStrID := printf "code-block-%d" $codeBlockID -}}
+{{- $opts := dict "noClasses" false -}}
+{{- $highlighted := highlight $code $lang $opts -}}
+
+{{- if $collapse -}}
+<div tabindex="0" class="not-prose collapse collapse-arrow border-base-300 border">
+  <input type="checkbox">
+  <div class="collapse-title text-xl">{{- or $title $path -}}</div>
+  <div class="collapse-content p-0">
+{{- end -}}
+
+<div class="{{- if $collapse }}not-prose relative group{{ else }}not-prose relative group border border-base-300{{- end -}}">
+  {{- if ne $lang "txt" -}}
+  <div class="absolute top-1 right-1 flex flex-row justify-end items-center gap-2">
+    <button type="button" title="复制到剪贴板" aria-label="复制代码"
+      class="btn-copy-code opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+      data-clipboard-target="#{{ $codeStrID }}">
+      {{- partial "icons/clipboard.html" . -}}
+    </button>
+  </div>
+  {{- end -}}
+  <div id="{{ $codeStrID }}" class="code-tab overflow-x-auto scrollbar-thin not-prose">
+    {{- $highlighted | safeHTML -}}
+  </div>
+</div>
+
+{{- if $collapse -}}
+  </div>
+</div>
+{{- end -}}

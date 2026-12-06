@@ -1,0 +1,17 @@
+{{- /*
+Heading render hook: keep Hugo anchor ids and add a copy-link control.
+*/ -}}
+{{- if ge .Level 2 -}}
+<h{{ .Level }} id="{{ .Anchor }}" class="group/heading scroll-mt-24">
+  {{- .Text | safeHTML -}}
+  <button
+    type="button"
+    class="heading-anchor ml-1 inline-flex align-middle opacity-0 transition-opacity duration-200 group-hover/heading:opacity-100 focus:opacity-100"
+    data-heading-anchor="{{ .Anchor }}"
+    title="{{ T "copyLink" | default "Copy link" }}"
+    aria-label="{{ T "copyLink" | default "Copy link" }}"
+  >#</button>
+</h{{ .Level }}>
+{{- else -}}
+<h{{ .Level }} id="{{ .Anchor }}">{{- .Text | safeHTML -}}</h{{ .Level }}>
+{{- end -}}
