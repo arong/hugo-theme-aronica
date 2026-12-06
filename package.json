@@ -21,5 +21,10 @@
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.0.15"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@parcel/watcher"
+    ]
   }
 }
