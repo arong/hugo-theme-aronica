@@ -28,7 +28,8 @@
   --code-bg: #fff;
   --code-border: color-mix(in oklab, var(--color-base-content) 16%, transparent);
   --color-pre-wrapper: #fff;
-  --color-error: #000;
+  /* Chroma syntax-error token only — do NOT use daisyUI's --color-error here */
+  --code-error: #000;
   --highlight-bg: #f0ed24;
   --line-number-table: #e5e5e5;
   --line-number: #e5e5e5;
@@ -99,8 +100,8 @@
     --code-bg: #272822;
     --code-border: color-mix(in oklab, var(--color-base-content) 28%, transparent);
     --color-pre-wrapper: #272822;
-    --color-error: #960050;
-    --color-error-bg: #1e0010;
+    --code-error: #960050;
+    --code-error-bg: #1e0010;
     --highlight-bg: #3c3d38;
     --line-number-table: #7f7f7f;
     --line-number: #7f7f7f;
@@ -245,7 +246,7 @@
 }
 /* Error */
 .chroma .err {
-  color: var(--color-error);
+  color: var(--code-error);
 }
 /* CodeLine */
 .chroma .cl {
