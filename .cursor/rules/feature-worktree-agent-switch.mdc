@@ -1,0 +1,42 @@
+---
+description: New feature/bugfix work must use a new branch + git worktree, and the agent must switch its root into that worktree before editing
+alwaysApply: true
+---
+
+# New work: branch + worktree + switch the agent
+
+Applies to the site (`arong.github.io`) and theme (`hugo-theme-aronica`) repos.
+Naming and layout live in `git-worktree-branches.mdc`; this rule covers the **agent behaviour**.
+
+## When
+
+Any new feature, enhancement, bugfix, chore or experiment that will be committed.
+
+## Steps (in order, none optional)
+
+1. `git worktree list` in the primary clone. If the branch already has a worktree, reuse it.
+2. `git fetch origin main`, then `git worktree add -b <branch> <path> origin/main`.
+3. **Switch the agent immediately** with `move_agent_to_root` to the worktree path.
+   Linked site + theme work: pass both paths as `rootPaths`.
+4. Verify before touching any file:
+   `git rev-parse --show-toplevel` and `git branch --show-current` match the worktree and branch.
+5. Do every edit, install, build and test inside the worktree only.
+
+## Do not
+
+- Edit files in a primary clone (`/Users/aronic/Documents/arong.github.io`, `/Users/aronic/Documents/hugo-theme-aronica`); they stay on `main`.
+- Treat `cd` in the shell as a switch. The agent root must be moved with `move_agent_to_root`.
+- Reuse an unrelated feature's worktree for a new feature.
+- Commit the local-preview symlink `themes/hugo-theme-aronica` in a site worktree.
+
+## If the workspace changes
+
+If a system reminder says the workspace folders changed (e.g. to "none"), call `move_agent_to_root` again with the same worktree paths before continuing.
+
+## Example
+
+```bash
+git -C /Users/aronic/Documents/hugo-theme-aronica worktree add -b feature/foo \
+  /Users/aronic/Documents/hugo-theme-aronica-feature-foo origin/main
+# then: move_agent_to_root -> /Users/aronic/Documents/hugo-theme-aronica-feature-foo
+```
