@@ -19,10 +19,18 @@ npm run build
 
 # Watch mode for CSS development
 npm run watch
-
-# Serve Hugo site (requires CSS build first)
-hugo server -D
 ```
+
+Preview theme changes through a dedicated site worktree, not by serving this theme repo as if it were the site. Follow `.cursor/rules/site-theme-parallel-dev.mdc` and `.cursor/rules/site-theme-local-preview.mdc`.
+
+## Parallel development with the site
+
+The site consumes this theme only by pinning a submodule SHA. Theme `main` may move ahead of that pin.
+
+- Edit theme files in a theme worktree under `/Users/aronic/Documents/hugo-theme-aronica*`
+- Do not edit `arong.github.io*/themes/hugo-theme-aronica`; that path is a submodule checkout or a local preview symlink
+- For local preview, symlink a dedicated site worktree to the matching theme worktree; never commit the symlink
+- Merge the theme PR first; the site bumps the submodule pin in a later site PR
 
 ## GitHub PR Workflow
 
