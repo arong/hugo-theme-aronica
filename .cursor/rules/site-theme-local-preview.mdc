@@ -1,0 +1,53 @@
+---
+description: Preview site and theme work locally without coupling unrelated worktrees or committing a theme symlink
+alwaysApply: true
+---
+
+# Local preview for site + theme
+
+`hugo serve` reads files on disk. Keep runtime coupling inside the worktrees of the current task. Isolation rules live in `site-theme-parallel-dev.mdc`.
+
+Replace `/` in the branch name with `-` in directory names.
+
+## Content only
+
+Use the pinned submodule checkout. Do not symlink this worktree to the live theme clone.
+
+```bash
+cd /Users/aronic/Documents/arong.github.io-<branch>
+git submodule update --init themes/hugo-theme-aronica
+hugo serve --renderToMemory -D --environment=development
+```
+
+## Theme preview
+
+Use a **dedicated** site worktree from `origin/main`, not an in-progress content worktree and not the site primary clone.
+
+Replace the submodule checkout with a local-only symlink to the matching theme worktree. Never commit that symlink.
+
+```bash
+cd /Users/aronic/Documents/arong.github.io-<preview>
+git submodule deinit -f themes/hugo-theme-aronica
+rm -rf themes/hugo-theme-aronica
+ln -s /Users/aronic/Documents/hugo-theme-aronica-<branch> themes/hugo-theme-aronica
+
+cd /Users/aronic/Documents/hugo-theme-aronica-<branch> && npm run build
+cd /Users/aronic/Documents/arong.github.io-<preview>
+hugo serve --renderToMemory -D --environment=development
+```
+
+Do not use `--themesDir` by default: theme worktree directories are not named `hugo-theme-aronica`.
+
+When preview is finished, restore the submodule:
+
+```bash
+cd /Users/aronic/Documents/arong.github.io-<preview>
+rm themes/hugo-theme-aronica
+git submodule update --init themes/hugo-theme-aronica
+```
+
+## Do not
+
+- Point the site primary clone at theme `main` or a theme WIP tree
+- Leave a preview symlink in place after the task
+- Serve the theme repo as if it were the site

@@ -1,0 +1,43 @@
+---
+description: Keep site content and theme development isolated; couple them only through a submodule pin
+alwaysApply: true
+---
+
+# Site + theme parallel development
+
+The site (`arong.github.io`) consumes the theme (`hugo-theme-aronica`) only by pinning a submodule SHA at `themes/hugo-theme-aronica`. Theme `main` may be ahead of that pin; that is expected and must not be "fixed" during unrelated work.
+
+Worktree setup: `git-worktree-branches.mdc`, `feature-worktree-agent-switch.mdc`. Local preview: `site-theme-local-preview.mdc`.
+
+## Source of truth
+
+- Edit theme files only in a theme clone/worktree (`/Users/aronic/Documents/hugo-theme-aronica*`).
+- Treat `arong.github.io*/themes/hugo-theme-aronica` as a submodule checkout or a local preview symlink, never as the theme source.
+- Content-only work does not run `git submodule update --remote`.
+- Bump the submodule pin only inside a **site worktree**, and only after the theme commit exists on theme `main`.
+
+## Which worktrees to create
+
+Replace `/` in the branch name with `-` for the directory name. Example: `feature/foo` → `arong.github.io-feature-foo`.
+
+| Task | Create |
+|------|--------|
+| Content only | Site worktree only |
+| Theme only | Theme worktree; for preview, a dedicated site worktree from `origin/main` |
+| Linked theme + content | Both repos, **same branch name** |
+
+Do not preview theme work through an unrelated in-progress content worktree.
+
+## Merge order for linked work
+
+1. Merge the theme PR to theme `main`.
+2. In the site worktree, pin `themes/hugo-theme-aronica` to that merged SHA and commit.
+3. Merge the site PR.
+
+Open separate PRs against each repo `main`. A content PR must not include theme source edits. A theme PR must not include site content.
+
+## Do not
+
+- Edit either primary clone; they stay on `main`
+- Advance the submodule pin from the site primary
+- Mix another feature's uncommitted theme or content into the current worktree

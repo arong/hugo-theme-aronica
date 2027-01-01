@@ -7,10 +7,14 @@ alwaysApply: true
 
 Primary clones stay on `main`. Feature work uses worktrees.
 
+Replace `/` in `<branch>` with `-` when naming the worktree directory. Example: `feature/foo` → `arong.github.io-feature-foo`.
+
 | Repo | Primary (always main) | Feature worktree |
 |------|----------------------|------------------|
 | Site | `/Users/aronic/Documents/arong.github.io` | `/Users/aronic/Documents/arong.github.io-<branch>` |
 | Theme | `/Users/aronic/Documents/hugo-theme-aronica` | `/Users/aronic/Documents/hugo-theme-aronica-<branch>` |
+
+Create only the worktrees the task needs. Isolation: `site-theme-parallel-dev.mdc`. Preview: `site-theme-local-preview.mdc`.
 
 ## Required workflow
 
@@ -18,10 +22,10 @@ Primary clones stay on `main`. Feature work uses worktrees.
 2. Create worktree from `origin/main`:
 
 ```bash
-# theme
+# theme (theme-only or linked work)
 git -C /Users/aronic/Documents/hugo-theme-aronica worktree add -b <branch> /Users/aronic/Documents/hugo-theme-aronica-<branch> origin/main
 
-# site (same branch name)
+# site (content-only, linked work, or dedicated theme preview)
 git -C /Users/aronic/Documents/arong.github.io worktree add -b <branch> /Users/aronic/Documents/arong.github.io-<branch> origin/main
 ```
 

@@ -6,7 +6,7 @@ alwaysApply: true
 # New work: branch + worktree + switch the agent
 
 Applies to the site (`arong.github.io`) and theme (`hugo-theme-aronica`) repos.
-Naming and layout live in `git-worktree-branches.mdc`; this rule covers the **agent behaviour**.
+Naming and layout live in `git-worktree-branches.mdc`; isolation in `site-theme-parallel-dev.mdc`; preview in `site-theme-local-preview.mdc`. This rule covers the **agent behaviour**.
 
 ## When
 
@@ -17,7 +17,7 @@ Any new feature, enhancement, bugfix, chore or experiment that will be committed
 1. `git worktree list` in the primary clone. If the branch already has a worktree, reuse it.
 2. `git fetch origin main`, then `git worktree add -b <branch> <path> origin/main`.
 3. **Switch the agent immediately** with `move_agent_to_root` to the worktree path.
-   Linked site + theme work: pass both paths as `rootPaths`.
+   Content-only: site worktree. Theme-only: theme worktree, plus the dedicated site preview worktree when rendering. Linked site + theme work: pass both paths as `rootPaths`.
 4. Verify before touching any file:
    `git rev-parse --show-toplevel` and `git branch --show-current` match the worktree and branch.
 5. Do every edit, install, build and test inside the worktree only.
@@ -27,6 +27,7 @@ Any new feature, enhancement, bugfix, chore or experiment that will be committed
 - Edit files in a primary clone (`/Users/aronic/Documents/arong.github.io`, `/Users/aronic/Documents/hugo-theme-aronica`); they stay on `main`.
 - Treat `cd` in the shell as a switch. The agent root must be moved with `move_agent_to_root`.
 - Reuse an unrelated feature's worktree for a new feature.
+- Edit theme files under a site worktree `themes/hugo-theme-aronica`; that path is not the theme source of truth.
 - Commit the local-preview symlink `themes/hugo-theme-aronica` in a site worktree.
 
 ## If the workspace changes
